@@ -1278,7 +1278,8 @@ if (throneRow) throneRow.innerHTML = '';
         if (aud.srcObject !== stream) aud.srcObject = stream;
         aud.play().catch(() => {});
       }
-    }
+    } 
+    if (typeof renderTonkUI === 'function') renderTonkUI();
   }
 }
  function toggleStageSeat(idx) {
@@ -3007,14 +3008,47 @@ function renderTonkUI() {
   const sr = document.getElementById('tonk-seats-row'); sr.innerHTML = '';
   let me = null;
   for (let i = 0; i < 4; i++) {
-    const p = tonkState.players[i]; if (p?.id === myUserId) me = p;
-    const d = document.createElement('div');
-    d.className = `table-seat-card ${(tonkState.phase === 'DRAW' || tonkState.phase === 'ACTION') && tonkState.turnIdx === i ? 'active-turn' : ''}`;
-    const info = p ? `${p.name} (${p.hand.length}🃏 | ${p.wins}W)` : 'Open';
-    const btn = (!p || p.isBot) ? `<button class="btn-secondary" style="font-size:0.72rem; padding:3px 8px;" onclick="requestTonkSit(${i})">Sit Here</button>` : '';
-    d.innerHTML = `<div style="font-size:0.78rem; font-weight:700;">Seat ${i + 1}</div><div style="font-size:0.82rem; margin:3px 0;">${info}</div>${btn}`;
-    sr.appendChild(d);
-  } 
+        const p = tonkState.players[i]; if (p?.id === myUserId) me = p;
+        const d = document.createElement('div');
+        d.className = `table-seat-card ${(tonkState.phase === 'DRAW' || tonkState.phase === 'ACTION') && tonkState.turnIdx === i ? 'active-turn' : ''}`;
+        const info = p ? `${p.name} (${p.hand.length}🃏 | ${p.wins}W)` : 'Open';
+        const btn = (!p || p.isBot) ? `<button class="btn-secondary" style="font-size:0.72rem; padding:3px 8px;" onclick="requestTonkSit(${i})">Sit Here</button>` : '';
+        d.innerHTML = `<div style="font-size:0.78rem; font-weight:700;">Seat ${i + 1}</div><div style="font-size:0.82rem; margin:3px 0;">${info}</div>${btn}`;
+
+        if (p && !p.isBot) {
+          const isMe = p.id === myUserId;
+          const st = isMe ? localStream : (remoteStreams[p.id] || null);
+          const hasVid = st && st.getVideoTracks().some((t) => t.enabled && t.readyState === 'live');
+          if (hasVid) {
+            const vid = document.createElement('video');
+            vid.autoplay = true;
+            vid.playsInline = true;
+            vid.setAttribute('webkit-playsinline', 'true');
+            vid.muted = isMe;
+            vid.style.cssText = 'width:100%; height:54px; object-fit:cover; border-radius:8px; margin-bottom:4px; background:#000; border:1px solid #f59e0b;';
+            vid.srcObject = st;
+            d.insertBefore(vid, d.firstChild);
+            vid.play().catch(() => {});
+          }
+        }
+        sr.appendChild(d);
+      }    
+        if (p && !p.isBot) {
+          const isMe = p.id === myUserId;
+          const st = isMe ? (camOn ? localMediaStream : null) : (remoteMediaStreams[p.id] || null);
+          if (st && st.getVideoTracks().length > 0) {
+            const vid = document.createElement('video');
+            vid.autoplay = true;
+            vid.playsInline = true;
+            vid.setAttribute('webkit-playsinline', 'true');
+            vid.muted = isMe;
+            vid.style.cssText = 'width:100%; height:54px; object-fit:cover; border-radius:8px; margin-bottom:4px; background:#000; border:1px solid #f59e0b;';
+            vid.srcObject = st;
+            d.insertBefore(vid, d.firstChild);
+          }
+        }
+        sr.appendChild(d);
+      }
   document.getElementById('btn-leave-tonk').style.display = me ? 'inline-block' : 'none';
   const top = tonkState.discard[tonkState.discard.length - 1];
   document.getElementById('tonk-discard-slot').innerHTML = top ? renderCardHTML(top, false) : 'Empty';
