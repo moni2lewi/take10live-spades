@@ -3123,6 +3123,33 @@ if (isRoomHost && typeof hostProcessSpadesIntent === 'function') {
     showFxBanner('🔄 Tonk table reset to Lobby!');
   }
 }
-    </script>
+    </script> 
+      <footer style="background:rgba(5,8,17,0.96); border-top:1px solid rgba(245,158,11,0.35); padding:16px 20px; margin-top:24px; text-align:center; font-size:0.78rem; color:#94a3b8;">
+    <div style="max-width:1100px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+      <div style="font-weight:800; color:#fde68a;">
+        © 2026 My1stCall LLC • Take10 -Live™ Network (USPTO Trademark Pending • Copyright Registered)
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:center;">
+        <button type="button" onclick="document.getElementById('fair-play-modal').style.display='flex'" style="background:rgba(16,185,129,0.15); border:1px solid #10b981; color:#6ee7b7; padding:4px 10px; border-radius:999px; font-weight:800; font-size:0.74rem; cursor:pointer;">
+          🛡️ Fair Play &amp; Entertainment Policy
+        </button>
+        <a href="https://vercel.app" target="_blank" rel="noopener" style="color:#cbd5e1; text-decoration:none; font-weight:700;">♠️ Spades &amp; Tonk</a>
+        <a href="https://vercel.app" target="_blank" rel="noopener" style="color:#cbd5e1; text-decoration:none; font-weight:700;">🃏 Poker &amp; Blackjack</a>
+        <a href="https://vercel.app" target="_blank" rel="noopener" style="color:#cbd5e1; text-decoration:none; font-weight:700;">♚ Blitz Chess</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="fair-play-modal" onclick="this.style.display='none'" style="display:none; position:fixed; inset:0; background:rgba(3,6,14,0.86); backdrop-filter:blur(6px); align-items:center; justify-content:center; z-index:99999; padding:20px;">
+    <div onclick="event.stopPropagation()" style="background:#0f172a; border:2px solid #f59e0b; border-radius:18px; padding:26px; max-width:520px; width:100%; color:#f8fafc; box-shadow:0 0 40px rgba(245,158,11,0.4);">
+      <div style="font-size:1.35rem; font-weight:950; color:#fde68a; margin-bottom:10px;">🛡️ My1stCall LLC • Fair Play &amp; Platform Transparency</div>
+      <div style="font-size:0.88rem; color:#cbd5e1; line-height:1.6; display:flex; flex-direction:column; gap:10px; margin-bottom:18px;">
+        <div><strong>1. Independent Software Platform:</strong> Take10 -Live™, Take10 -Live Poker™, and Take10 -Live Chess™ are owned and operated by <strong>My1stCall LLC</strong> (North Carolina).</div>
+        <div><strong>2. Entertainment-Only Virtual Coins:</strong> Coins have zero cash value and cannot be redeemed or exchanged for money. Coins are used strictly for in-game table themes, expression packs, live gifts, and tournament entries.</div>
+        <div><strong>3. Transparent Creator Partnerships:</strong> Independent Hosts earn transparent revenue shares from live entertainment rooms with $0 upfront fees, zero multi-level recruiting, and zero hidden terms.</div>
+      </div>
+      <button type="button" onclick="document.getElementById('fair-play-modal').style.display='none'" style="width:100%; background:linear-gradient(135deg,#f59e0b,#d97706); color:#111827; border:none; border-radius:10px; padding:10px; font-weight:900; font-size:0.9rem; cursor:pointer;">Got It</button>
+    </div>
+  </div>
 </body>
 </html>
