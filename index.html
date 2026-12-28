@@ -524,14 +524,18 @@ html, body {
         <div><h3 style="margin:0;">🪙 Take10 Store &amp; FX</h3><small style="color:var(--text-muted);">Balance: <strong id="modal-coin-balance" style="color:#fcd34d;">1,500</strong> Coins</small></div>
         <button class="btn-secondary" onclick="closeLoungeModal()">✕ Close</button>
       </div>
-      <div class="modal-tabs">
+     <div class="modal-tabs" style="flex-wrap:wrap;">
         <button id="mtab-gifts" class="modal-tab active" onclick="switchModalTab('gifts')">🎁 Gifts &amp; Sabotages</button>
+        <button id="mtab-taunts" class="modal-tab" onclick="switchModalTab('taunts')">🗣️ Trash-Talk Packs</button>
+        <button id="mtab-themes" class="modal-tab" onclick="switchModalTab('themes')">🎨 Table Colors &amp; Themes</button>
         <button id="mtab-store" class="modal-tab" onclick="switchModalTab('store')">🪙 Buy Coins</button>
       </div>
+
+      <!-- TAB 1: GIFTS & SABOTAGES (10 ITEMS) -->
       <div id="mview-gifts" style="padding:16px 20px;">
-        <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; background:var(--bg-dark); padding:10px; border-radius:8px;">
+        <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; background:var(--bg-dark); padding:8px 12px; border-radius:10px;">
           <label style="font-size:0.84rem; font-weight:700;">🎯 Target:</label>
-          <select id="gift-target-select" style="background:var(--bg-card); color:#fff; border:1px solid var(--border-subtle); padding:6px 10px; border-radius:8px;">
+          <select id="gift-target-select" style="background:var(--bg-card); color:#fff; border:1px solid var(--border-subtle); padding:6px 10px; border-radius:8px; font-weight:700;">
             <option value="Whole Room">🔥 Whole Lounge</option>
             <option value="Seat 1 (Hot Seat)">👑 Seat 1 (Hot Seat)</option>
             <option value="Seat 2">🎙️ Seat 2</option>
@@ -541,11 +545,43 @@ html, body {
           </select>
         </div>
         <div class="store-grid" style="padding:0;">
-          <div class="store-card"><div style="font-size:1.6rem;">👏</div><div style="font-weight:700;">Applause</div><div style="color:#fcd34d; margin:4px 0;">25 🪙</div><button class="btn-secondary" style="width:100%;" onclick="sendCatalogItem('👏 Applause', 25)">Send</button></div>
-          <div class="store-card popular"><div class="store-badge">VIP</div><div style="font-size:1.6rem;">👑</div><div style="font-weight:700;">Take10 Crown</div><div style="color:#fcd34d; margin:4px 0;">500 🪙</div><button class="btn-primary" style="width:100%;" onclick="sendCatalogItem('👑 Take10 Crown', 500)">Send</button></div>
-          <div class="store-card"><div style="font-size:1.6rem;">📳</div><div style="font-weight:700;">Earthquake</div><div style="color:#fcd34d; margin:4px 0;">150 🪙</div><button class="btn-secondary" style="width:100%;" onclick="sendCatalogItem('📳 Earthquake Shake', 150)">Shake</button></div>
-          <div class="store-card"><div style="font-size:1.6rem;">🕶️</div><div style="font-weight:700;">Blackout</div><div style="color:#fcd34d; margin:4px 0;">300 🪙</div><button class="btn-secondary" style="width:100%;" onclick="sendCatalogItem('🕶️ Blackout Flash', 300)">Flash</button></div>
+          <div class="store-card" onclick="sendCatalogItem('👏 Standing Ovation', 100)"><div style="font-size:1.6rem;">👏</div><div style="font-weight:700;">Applause</div><div style="color:#fde68a; font-weight:800;">100 🪙</div></div>
+          <div class="store-card" onclick="sendCatalogItem('🥂 VIP Champagne Toast', 250)"><div style="font-size:1.6rem;">🥂</div><div style="font-weight:700;">Champagne</div><div style="color:#fde68a; font-weight:800;">250 🪙</div></div>
+          <div class="store-card popular" onclick="sendCatalogItem('💵 Make It Rain Coins', 500)"><div class="store-badge">HOT</div><div style="font-size:1.6rem;">💵</div><div style="font-weight:700;">Make It Rain</div><div style="color:#fde68a; font-weight:800;">500 🪙</div></div>
+          <div class="store-card popular" onclick="sendCatalogItem('👑 Crown the Host', 1000)"><div class="store-badge">VIP</div><div style="font-size:1.6rem;">👑</div><div style="font-weight:700;">Royal Crown</div><div style="color:#fde68a; font-weight:800;">1,000 🪙</div></div>
+          <div class="store-card" onclick="sendCatalogItem('🏆 MVP Championship Drop', 2500)"><div style="font-size:1.6rem;">🏆</div><div style="font-weight:700;">MVP Trophy</div><div style="color:#fde68a; font-weight:800;">2,500 🪙</div></div>
+          <div class="store-card" onclick="sendCatalogItem('🧊 Freeze Screen', 300)"><div style="font-size:1.6rem;">🧊</div><div style="font-weight:700;">Ice Freeze</div><div style="color:#6ee7b7; font-weight:800;">300 🪙</div></div>
+          <div class="store-card" onclick="sendCatalogItem('🚨 Renege Siren Alert', 400)"><div style="font-size:1.6rem;">🚨</div><div style="font-weight:700;">Renege Siren</div><div style="color:#6ee7b7; font-weight:800;">400 🪙</div></div>
+          <div class="store-card" onclick="sendCatalogItem('📳 Table Earthquake Shake', 500)"><div style="font-size:1.6rem;">📳</div><div style="font-weight:700;">Earthquake</div><div style="color:#6ee7b7; font-weight:800;">500 🪙</div></div>
+          <div class="store-card" onclick="sendCatalogItem('🕶️ Lights Out Blackout', 650)"><div style="font-size:1.6rem;">🕶️</div><div style="font-weight:700;">Blackout</div><div style="color:#6ee7b7; font-weight:800;">650 🪙</div></div>
+          <div class="store-card" onclick="sendCatalogItem('💨 Smoke Screen Puff', 750)"><div style="font-size:1.6rem;">💨</div><div style="font-weight:700;">Smoke Screen</div><div style="color:#6ee7b7; font-weight:800;">750 🪙</div></div>
         </div>
+      </div>
+
+      <!-- TAB 2: TRASH-TALK & EXPRESSION PACKS -->
+      <div id="mview-taunts" style="display:none; padding:16px 20px;">
+        <div style="font-size:0.84rem; color:#cbd5e1; margin-bottom:12px;">Drop live animated callouts &amp; sound stingers across the entire room:</div>
+        <div class="store-grid" style="padding:0;">
+          <div class="store-card" onclick="sendExpressionPack('📚 BOOK IT! THAT ONE IS OURS!', 150)"><div style="font-size:1.6rem;">📚</div><div style="font-weight:700;">Book It!</div><div style="color:#fde68a; font-weight:800;">150 🪙</div></div>
+          <div class="store-card" onclick="sendExpressionPack('👀 CHECK YOUR CARDS — DID YOU RENEGE?!', 200)"><div style="font-size:1.6rem;">👀</div><div style="font-weight:700;">Check Cards!</div><div style="color:#fde68a; font-weight:800;">200 🪙</div></div>
+          <div class="store-card popular" onclick="sendExpressionPack('😎 TOO EASY! WE RUN THIS TABLE!', 250)"><div class="store-badge">POPULAR</div><div style="font-size:1.6rem;">😎</div><div style="font-weight:700;">Too Easy!</div><div style="color:#fde68a; font-weight:800;">250 🪙</div></div>
+          <div class="store-card" onclick="sendExpressionPack('🔄 RUN THAT BACK! REMATCH RIGHT NOW!', 300)"><div style="font-size:1.6rem;">🔄</div><div style="font-weight:700;">Run It Back!</div><div style="color:#fde68a; font-weight:800;">300 🪙</div></div>
+          <div class="store-card" onclick="sendExpressionPack('Boston Alert! 🚨 COUNT THOSE BOOKS!', 450)"><div style="font-size:1.6rem;">🧹</div><div style="font-weight:700;">Boston Sweep!</div><div style="color:#fde68a; font-weight:800;">450 🪙</div></div>
+          <div class="store-card" onclick="sendExpressionPack('🤝 RESPECT — GREAT HAND ALL AROUND!', 100)"><div style="font-size:1.6rem;">🤝</div><div style="font-weight:700;">GG Respect</div><div style="color:#6ee7b7; font-weight:800;">100 🪙</div></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: TABLE FELT COLORS & VIP THEMES -->
+      <div id="mview-themes" style="display:none; padding:16px 20px;">
+        <div style="font-size:0.84rem; color:#cbd5e1; margin-bottom:12px;">Unlock custom table felt colors &amp; luxury borders for your lounge:</div>
+        <div class="store-grid" style="padding:0;">
+          <div class="store-card" onclick="unlockAndApplyTheme('emerald', 'Classic Emerald Felt', 0)"><div style="font-size:1.6rem;">🟢</div><div style="font-weight:700;">Classic Emerald</div><div style="color:#6ee7b7; font-weight:800;">FREE</div></div>
+          <div class="store-card popular" onclick="unlockAndApplyTheme('vegas_gold', 'Midnight Vegas Gold', 1500)"><div style="font-size:1.6rem;">🖤</div><div style="font-weight:700;">Vegas Gold</div><div style="color:#fde68a; font-weight:800;">1,500 🪙</div></div>
+          <div class="store-card" onclick="unlockAndApplyTheme('royal_crimson', 'Royal Crimson Velvet', 2500)"><div style="font-size:1.6rem;">❤️</div><div style="font-weight:700;">Royal Crimson</div><div style="color:#fde68a; font-weight:800;">2,500 🪙</div></div>
+          <div class="store-card" onclick="unlockAndApplyTheme('monte_carlo', 'Monte Carlo Sapphire', 3500)"><div style="font-size:1.6rem;">💙</div><div style="font-weight:700;">Sapphire Blue</div><div style="color:#fde68a; font-weight:800;">3,500 🪙</div></div>
+          <div class="store-card popular" onclick="unlockAndApplyTheme('diamond_24k', '24K Diamond VIP', 5000)"><div class="store-badge">LUXURY</div><div style="font-size:1.6rem;">💎</div><div style="font-weight:700;">24K Diamond</div><div style="color:#fde68a; font-weight:800;">5,000 🪙</div></div>
+        </div>
+      </div>
       </div>
   <div id="mview-store" style="display:none;">
   <div class="store-grid">
@@ -1983,11 +2019,59 @@ function renderTeamLeaguesPanel() {
 function openLoungeModal(tab = 'gifts') { document.getElementById('lounge-modal-backdrop').classList.add('open'); switchModalTab(tab); }
 function closeLoungeModal() { document.getElementById('lounge-modal-backdrop').classList.remove('open'); }
 function switchModalTab(tab) {
-  document.getElementById('mview-gifts').style.display = tab === 'gifts' ? 'block' : 'none';
-  document.getElementById('mview-store').style.display = tab === 'store' ? 'block' : 'none';
-  document.getElementById('mtab-gifts').classList.toggle('active', tab === 'gifts');
-  document.getElementById('mtab-store').classList.toggle('active', tab === 'store');
-}
+      ['gifts', 'taunts', 'themes', 'store'].forEach((t) => {
+        const view = document.getElementById('mview-' + t);
+        const btn = document.getElementById('mtab-' + t);
+        if (view) view.style.display = tab === t ? 'block' : 'none';
+        if (btn) btn.classList.toggle('active', tab === t);
+      });
+    } 
+function sendExpressionPack(phrase, cost) {
+      if (myCoins < cost) { switchModalTab('store'); return logFeed('Not enough coins!', true); }
+      addCoins(-cost);
+      const payload = { itemName: phrase, sender: myDisplayName, target: 'Table Callout', isExpression: true };
+      closeLoungeModal();
+      applyCatalogFx(payload);
+      if (roomChannel) roomChannel.send({ type: 'broadcast', event: 'room_fx', payload });
+    }
+
+    const FELT_THEMES = {
+      emerald: { bg: 'radial-gradient(circle at center, #065f46 0%, #022c22 85%)', border: '#b45309' },
+      vegas_gold: { bg: 'radial-gradient(circle at center, #1e293b 0%, #050811 85%)', border: '#f59e0b' },
+      royal_crimson: { bg: 'radial-gradient(circle at center, #7f1d1d 0%, #2a0808 85%)', border: '#fde68a' },
+      monte_carlo: { bg: 'radial-gradient(circle at center, #1e3a8a 0%, #090d16 85%)', border: '#38bdf8' },
+      diamond_24k: { bg: 'radial-gradient(circle at center, #312e81 0%, #090d16 85%)', border: '#fde68a' }
+    };
+
+    function applyTableThemeLocally(themeKey) {
+      const t = FELT_THEMES[themeKey] || FELT_THEMES.emerald;
+      document.querySelectorAll('.spades-table, .tonk-table, .game-container').forEach((el) => {
+        if (el.classList.contains('spades-table') || el.classList.contains('tonk-table')) {
+          el.style.background = t.bg;
+          el.style.borderColor = t.border;
+        }
+      });
+      localStorage.setItem('take10_felt_theme', themeKey);
+    }
+
+    function unlockAndApplyTheme(themeKey, label, cost) {
+      const owned = JSON.parse(localStorage.getItem('take10_owned_themes') || '["emerald"]');
+      if (!owned.includes(themeKey)) {
+        if (myCoins < cost) { switchModalTab('store'); return logFeed('Not enough coins!', true); }
+        addCoins(-cost);
+        owned.push(themeKey);
+        localStorage.setItem('take10_owned_themes', JSON.stringify(owned));
+      }
+      applyTableThemeLocally(themeKey);
+      closeLoungeModal();
+      logFeed(`🎨 <strong>${myDisplayName}</strong> equipped <strong>${label}</strong>!`, true);
+      showFxBanner(`🎨 ${label} Equipped!`);
+    }
+
+    (function() {
+      const savedTheme = localStorage.getItem('take10_felt_theme');
+      if (savedTheme && savedTheme !== 'emerald') setTimeout(() => applyTableThemeLocally(savedTheme), 400);
+    })();    
 function purchaseCoinPack(pack, coins, price) { addCoins(coins); showFxBanner(`+${coins.toLocaleString()} Coins Added!`); }
 function sendCatalogItem(itemName, cost) {
   if (myCoins < cost) { switchModalTab('store'); return logFeed('Not enough coins!', true); }
@@ -2001,6 +2085,8 @@ function applyCatalogFx({ itemName, sender, target }) {
   logFeed(`✨ <strong>${msg}</strong>`, true); showFxBanner(msg);
   if (itemName.includes('Shake')) { const ws = document.getElementById('main-workspace'); ws.classList.remove('shake-fx'); void ws.offsetWidth; ws.classList.add('shake-fx'); }
   else if (itemName.includes('Blackout')) { document.body.style.filter = 'brightness(0.15)'; setTimeout(() => { document.body.style.filter = 'none'; }, 1800); }
+  else if (itemName.includes('Freeze')) { document.body.style.filter = 'hue-rotate(165deg) brightness(1.15)'; setTimeout(() => { document.body.style.filter = ''; }, 3000); }
+  else if (itemName.includes('Smoke')) { document.body.style.filter = 'blur(3px) opacity(0.8)'; setTimeout(() => { document.body.style.filter = ''; }, 2500); }
 }
 function showFxBanner(txt) { const b = document.getElementById('fx-banner'); b.textContent = txt; b.style.display = 'block'; clearTimeout(window._fxT); window._fxT = setTimeout(() => { b.style.display = 'none'; }, 3000); }
   // ============================================================================
