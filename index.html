@@ -3050,7 +3050,7 @@ function renderTonkUI() {
         sr.appendChild(d);
       }
   document.getElementById('btn-leave-tonk').style.display = me ? 'inline-block' : 'none';
-  const top = tonkState.discard[tonkState.discard.length - 1];
+  const topDiscard = tonkState.discard[tonkState.discard.length - 1];
   document.getElementById('tonk-discard-slot').innerHTML = top ? renderCardHTML(top, false) : 'Empty';
    const sa = document.getElementById('tonk-spreads-area');
   sa.innerHTML = tonkState.spreads.length ? '' : '<span style="color:rgba(255,255,255,0.45); font-size:0.8rem;">No spreads yet.</span>';
