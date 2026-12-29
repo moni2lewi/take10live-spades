@@ -2998,17 +2998,15 @@ if (roomChannel) roomChannel.send({ type: 'broadcast', event: 'spades_splash', p
     }, 600);
   }, 800);
 }
-
-function syncTonkState() { renderTonkUI(); if (roomChannel) roomChannel.send({ type: 'broadcast', event: 'tonk_state', payload: tonkState }); }
 function renderTonkUI() {
-  document.getElementById('tonk-status-text').textContent = tonkState.statusMsg;
-  document.getElementById('tonk-stock-count').textContent = tonkState.stock.length;
-  document.getElementById('btn-deal-tonk').style.display = isRoomHost ? 'inline-block' : 'none';
-  document.getElementById('btn-tonk-bot').style.display = isRoomHost ? 'inline-block' : 'none';
-  const sr = document.getElementById('tonk-seats-row'); sr.innerHTML = '';
-  let me = null;
-  for (let i = 0; i < 4; i++) {
-        const p = tonkState.players[i]; if (p?.id === myUserId) me = p;
+      const sr = document.getElementById('tonk-seats-row');
+      if (!sr) return;
+      sr.innerHTML = '';
+      let me = null;
+
+      for (let i = 0; i < 4; i++) {
+        const p = tonkState.players[i];
+        if (p && p.id === myUserId) me = p;
         const d = document.createElement('div');
         d.className = `table-seat-card ${(tonkState.phase === 'DRAW' || tonkState.phase === 'ACTION') && tonkState.turnIdx === i ? 'active-turn' : ''}`;
         const info = p ? `${p.name} (${p.hand.length}🃏 | ${p.wins}W)` : 'Open';
@@ -3032,26 +3030,14 @@ function renderTonkUI() {
           }
         }
         sr.appendChild(d);
-      }    
-        if (p && !p.isBot) {
-          const isMe = p.id === myUserId;
-          const st = isMe ? (camOn ? localMediaStream : null) : (remoteMediaStreams[p.id] || null);
-          if (st && st.getVideoTracks().length > 0) {
-            const vid = document.createElement('video');
-            vid.autoplay = true;
-            vid.playsInline = true;
-            vid.setAttribute('webkit-playsinline', 'true');
-            vid.muted = isMe;
-            vid.style.cssText = 'width:100%; height:54px; object-fit:cover; border-radius:8px; margin-bottom:4px; background:#000; border:1px solid #f59e0b;';
-            vid.srcObject = st;
-            d.insertBefore(vid, d.firstChild);
-          }
-        }
-        sr.appendChild(d);
       }
-  document.getElementById('btn-leave-tonk').style.display = me ? 'inline-block' : 'none';
-  const topDiscard = tonkState.discard[tonkState.discard.length - 1];
-  document.getElementById('tonk-discard-slot').innerHTML = top ? renderCardHTML(top, false) : 'Empty';
+
+      const leaveBtn = document.getElementById('btn-leave-tonk');
+      if (leaveBtn) leaveBtn.style.display = me ? 'inline-block' : 'none';
+      const topDiscard = tonkState.discard[tonkState.discard.length - 1];
+      const discSlot = document.getElementById('tonk-discard-slot');
+      if (discSlot) discSlot.innerHTML = topDiscard ? renderCardHTML(topDiscard, false) : 'Empty';
+    }
    const sa = document.getElementById('tonk-spreads-area');
   sa.innerHTML = tonkState.spreads.length ? '' : '<span style="color:rgba(255,255,255,0.45); font-size:0.8rem;">No spreads yet.</span>';
   tonkState.spreads.forEach((sp, i) => {
