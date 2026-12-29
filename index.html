@@ -2104,11 +2104,38 @@ function playStoreClip(filename) {
         audio.play().catch(() => {});
       } catch (e) {}
     }
-    function applyCatalogFx({ itemName, sender, target }) {
-      const msg = `${sender} sent ${itemName} -> ${target}!`;
+    function applyCatalogFx({ itemName, sender, target, isExpression }) {
+      const msg = isExpression ? `${sender}: ${itemName}` : `${sender} sent ${itemName} -> ${target}!`;
       logFeed(`✨ <strong>${msg}</strong>`, true);
       showFxBanner(msg);
       const label = String(itemName || '');
+
+      if (isExpression) {
+        const pop = document.createElement('div');
+        pop.style.cssText = 'position:fixed; top:38%; left:50%; transform:translate(-50%,-50%) scale(0.7); background:radial-gradient(circle at top,#1e1b4b,#090d16); border:3px solid #f59e0b; border-radius:20px; padding:22px 32px; text-align:center; z-index:99999; box-shadow:0 0 45px rgba(245,158,11,0.75); pointer-events:none; opacity:0; transition:all 0.25s ease-out;';
+        pop.innerHTML = '<div style="font-size:0.82rem; font-weight:900; color:#6ee7b7; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">🗣️ ' + sender + '</div>' +
+                        '<div style="font-size:1.75rem; font-weight:950; color:#fde68a; line-height:1.2;">' + label + '</div>';
+        document.body.appendChild(pop);
+        requestAnimationFrame(() => { pop.style.opacity = '1'; pop.style.transform = 'translate(-50%,-50%) scale(1)'; });
+        setTimeout(() => { pop.style.opacity = '0'; pop.style.transform = 'translate(-50%,-50%) scale(1.1)'; }, 2400);
+        setTimeout(() => pop.remove(), 2750);
+        try {
+          const ctx = getFxAudioCtx();
+          if (ctx) {
+            [523.25, 659.25, 783.99].forEach((freq, i) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.08);
+              gain.gain.setValueAtTime(0.22, ctx.currentTime + i * 0.08);
+              gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.28);
+              osc.connect(gain); gain.connect(ctx.destination);
+              osc.start(ctx.currentTime + i * 0.08);
+              osc.stop(ctx.currentTime + i * 0.08 + 0.3);
+            });
+          }
+        } catch (e) {}
+      }
 
       if (label.includes('Shake')) {
         const ws = document.getElementById('main-workspace');
