@@ -1007,8 +1007,22 @@ function initRealtime() {
     
     
     .on('broadcast', { event: 'stage_update' }, ({ payload }) => { stageSeats = payload; renderStage(); callSeatedPeers(); })
-    .on('broadcast', { event: 'spades_intent' },({ payload }) => { if (isRoomHost) hostProcessSpadesIntent(payload); })
-    .on('broadcast', { event: 'spades_state' }, ({ payload }) => { if (!isRoomHost) { spadesState = payload; renderSpadesUI(); } }) 
+    .on('broadcast', { event: 'spades_intent' }, ({ payload }) => {
+  if (!isRoomHost || !payload) return;
+  const targetTbl = payload.tableId || 1;
+  if (targetTbl !== activeSpadesTable) switchActiveSpadesTable(targetTbl);
+  hostProcessSpadesIntent(payload);
+})
+    .on('broadcast', { event: 'spades_state' }, ({ payload }) => {
+  if (isRoomHost || !payload) return;
+  const incomingTbl = payload.tableId || 1;
+  if (incomingTbl === activeSpadesTable) {
+    spadesState = payload;
+    renderSpadesUI();
+  } else {
+    spadesState2 = payload;
+  }
+}) 
     .on('broadcast', { event: 'host_action' }, ({ payload }) => {
         if (!payload || payload.targetId !== myUserId) return;
         if (payload.type === 'KICK') {
@@ -1359,7 +1373,39 @@ function toggleStageSize() {
       if (roomChannel) {
         roomChannel.send({ type: 'broadcast', event: 'stage_size', payload: { count: maxStageSeats } });
       }
+    } 
+ let activeSpadesTable = 1;
+    let spadesState2 = null;
+
+    function cloneFreshSpadesState() {
+      const base = JSON.parse(JSON.stringify(spadesState));
+      base.seats = { N: null, E: null, S: null, W: null };
+      base.hands = { N: [], E: [], S: [], W: [] };
+      base.trick = [];
+      base.bids = { N: null, E: null, S: null, W: null };
+      base.books = { N: 0, E: 0, S: 0, W: 0 };
+      base.scores = { NS: 0, EW: 0 };
+      base.bags = { NS: 0, EW: 0 };
+      base.phase = 'WAITING';
+      base.statusMsg = '♠️ Table 2 Open — Sit N, S, E, or W to start!';
+      return base;
     }
+
+    function switchActiveSpadesTable(tableNum) {
+      if (tableNum === activeSpadesTable) return;
+      if (!spadesState2) spadesState2 = cloneFreshSpadesState();
+      const prevState = spadesState;
+      spadesState = spadesState2;
+      spadesState2 = prevState;
+      activeSpadesTable = tableNum;
+
+      const b1 = document.getElementById('btn-spades-t1');
+      const b2 = document.getElementById('btn-spades-t2');
+      if (b1) b1.className = tableNum === 1 ? 'btn-primary' : 'btn-secondary';
+      if (b2) b2.className = tableNum === 2 ? 'btn-primary' : 'btn-secondary';
+      if (typeof renderSpadesUI === 'function') renderSpadesUI();
+      logFeed(`♠️ Switched view to <strong>Table ${tableNum}</strong>`, true);
+    }   
 function refreshLocalLivekitStream() {
   if (!lkRoom) return;
   const tracks = [];
