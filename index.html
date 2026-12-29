@@ -2046,11 +2046,16 @@ function sendExpressionPack(phrase, cost) {
 
     function applyTableThemeLocally(themeKey) {
       const t = FELT_THEMES[themeKey] || FELT_THEMES.emerald;
-      document.querySelectorAll('.spades-table, .tonk-table, .game-container').forEach((el) => {
-        if (el.classList.contains('spades-table') || el.classList.contains('tonk-table')) {
-          el.style.background = t.bg;
-          el.style.borderColor = t.border;
-        }
+      const tonkSeats = document.getElementById('tonk-seats-row');
+      const targets = new Set();
+      if (tonkSeats && tonkSeats.parentElement) targets.add(tonkSeats.parentElement);
+      document.querySelectorAll('[id*="table"], [class*="table"], [id*="felt"], [class*="felt"]').forEach((el) => {
+        if (el.offsetHeight > 180 && !el.closest('.lounge-modal-backdrop')) targets.add(el);
+      });
+      targets.forEach((el) => {
+        el.style.setProperty('background', t.bg, 'important');
+        el.style.setProperty('background-image', t.bg, 'important');
+        el.style.setProperty('border-color', t.border, 'important');
       });
       localStorage.setItem('take10_felt_theme', themeKey);
     }
