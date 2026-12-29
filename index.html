@@ -312,6 +312,13 @@ html, body {
               <button type="button" class="btn-secondary" style="border-color:#fbbf24; color:#fde68a;" onclick="resetGameTable('spades')">🔄 Reset Table</button>
             </div>
           </div> 
+          <div id="dual-table-bar" style="display:none; width:100%; background:rgba(15,23,42,0.92); border:1px solid #f59e0b; border-radius:10px; padding:8px 12px; margin-bottom:8px; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <div style="font-size:0.82rem; font-weight:900; color:#fde68a;">🔥 10-Seat Full House Mode • Two Live Spades Tables Active!</div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" id="btn-spades-t1" class="btn-primary" style="padding:5px 12px; font-size:0.78rem;" onclick="switchActiveSpadesTable(1)">♠️ Table 1 (Main)</button>
+          <button type="button" id="btn-spades-t2" class="btn-secondary" style="padding:5px 12px; font-size:0.78rem;" onclick="switchActiveSpadesTable(2)">♠️ Table 2 (Overflow)</button>
+        </div>
+      </div>
           <div class="vip-ticker-wrap">
   <div class="vip-ticker-track">
     <span style="color:#f472b6;">🔴 LIVE VIP STREAMING LOUNGE • 18+</span>
@@ -2611,7 +2618,7 @@ function checkSpadesBotTurn() {
   const isNil = spadesState.seats[seat]?.bid === 0;
   const needBooks = !isNil && teamTricks < teamBid;
 
-   // Sort lowest-to-highest (non-trumps before trumps, protecting 2♦ in JJDD mode)
+   // Sort lowest-to-highest (non-trumps before trumps, protecting 2♦ in JJDD mode) 
   const isBotTrump = (c) => Boolean(c && (c.suit === '♠' || c.id === 'BJ' || c.id === 'LJ' || (spadesState?.useJJDD && c.id === '2♦')));
   const lowCards = [...legal].sort((a, b) => {
     if (isBotTrump(a) && !isBotTrump(b)) return 1;
@@ -2904,9 +2911,10 @@ function triggerSpadesSplash({ type, team, score }, broadcast = true) {
 function closeSpadesSplash() { document.getElementById('spades-splash-overlay').classList.remove('open'); }
 function shareSpadesSplash() { navigator.clipboard?.writeText(lastSplashText); showFxBanner('📋 Brag message copied!'); }
 
-function syncSpadesState() { renderSpadesUI(); if (roomChannel) roomChannel.send({ type: 'broadcast', event: 'spades_state', payload: spadesState }); }
+function syncSpadesState() { spadesState.tableId = activeSpadesTable; renderSpadesUI(); if (roomChannel) roomChannel.send({ type: 'broadcast', event: 'spades_state', payload: spadesState }); }
 
-function renderSpadesUI() {
+function renderSpadesUI() { 
+   let me = null;
   document.getElementById('spades-status-text').textContent = spadesState.statusMsg;
   document.getElementById('t1-score').textContent = spadesState.scores.team1;
   document.getElementById('t1-bags').textContent = spadesState.bags.team1;
