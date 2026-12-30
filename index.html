@@ -1371,12 +1371,14 @@ function toggleStageSize() {
       if (!isRoomHost) {
         showFxBanner('👑 Only the Room Host can change room stage capacity!');
         return;
-      }
+      } 
        maxStageSeats = maxStageSeats === 6 ? 11 : 6;
   while (stageSeats.length < maxStageSeats) stageSeats.push(null);
   const btn = document.getElementById('btn-seat-mode');
   if (btn) btn.textContent = `🪑 ${maxStageSeats - 1} Seats`; 
       renderStage();
+     const dtBar = document.getElementById('dual-table-bar');
+      if (dtBar) dtBar.style.display = maxStageSeats >= 10 ? 'flex' : 'none';
       if (roomChannel) {
         roomChannel.send({ type: 'broadcast', event: 'stage_size', payload: { count: maxStageSeats } });
       }
