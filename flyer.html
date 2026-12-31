@@ -255,7 +255,8 @@
         </div>
       </div>
       <div class="qr-box">
-        <img id="qr-img" src="" alt="Scan to Join Take10 -Live" style="visibility:hidden;" />
+      <div class="qr-box">
+        <div id="qr-container" style="width:132px; height:132px; display:flex; align-items:center; justify-content:center;"></div>
         <div style="font-size:0.68rem; font-weight:900; color:#090d16; margin-top:4px;">SCAN TO PLAY LIVE</div>
       </div>
     </div>
@@ -265,19 +266,38 @@
     </div>
   </div>
 
+  <script src="https://cloudflare.com"></script>
   <script>
+    let qrInstance = null;
     function updateFlyer() {
-      const room = (document.getElementById('in-room').value || 'ANY OPEN ROOM').trim().toUpperCase();
-      const time = (document.getElementById('in-time').value || 'OPEN 24/7 • LIVE NOW').trim();
-      const base = (document.getElementById('in-url').value || 'https://take10-live.vercel.app/').trim().replace(/\/$/, '');
-      const fullLink = base + '/?room=' + encodeURIComponent(room);
+      const room = document.getElementById('in-room').value.trim().toUpperCase();
+      const time = document.getElementById('in-time').value.trim();
+      const base = document.getElementById('in-url').value.trim().replace(/\/$/, '');
 
-      document.getElementById('out-room').textContent = 'ROOM: ' + room;
-      document.getElementById('out-time').textContent = time;
-      document.getElementById('out-url').textContent = fullLink.replace(/^https?:\/\//, '');
-      const qrBase = 'https://' + 'api.' + 'https://qrserver.com';
-        document.getElementById('qr-img').src = qrBase + encodeURIComponent(fullLink);
+      document.getElementById('out-room').textContent = room ? ('ROOM: ' + room) : 'OPEN LOUNGE';
+      document.getElementById('out-time').textContent = time || 'LIVE SESSIONS';
+
+      const container = document.getElementById('qr-container');
+      if (base) {
+        const fullLink = room ? (base + '/?room=' + encodeURIComponent(room)) : base;
+        document.getElementById('out-url').textContent = fullLink.replace(/^https?:\/\//, '');
+        container.innerHTML = '';
+        if (window.QRCode) {
+          qrInstance = new QRCode(container, {
+            text: fullLink,
+            width: 132,
+            height: 132,
+            colorDark: '#090d16',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        }
+      } else {
+        document.getElementById('out-url').textContent = '';
+        container.innerHTML = '';
+      }
     }
+    window.addEventListener('load', updateFlyer);
   </script>
 </body>
 </html>
